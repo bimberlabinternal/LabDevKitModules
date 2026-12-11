@@ -323,6 +323,7 @@ public class LabModuleHelper
         Ext4CmpRef addBtn = _test._ext4Helper.queryOne("#manageDataSources button[text='Add New']", Ext4CmpRef.class);
         _test.waitAndClick(Locator.id(addBtn.getId()));
         _test.waitForElement(Ext4Helper.Locators.window("Add Data Source"));
+        Ext4FieldRef.waitForField(_test, "Report Category");
 
         _test.waitForElementToDisappear(Locator.xpath("//div[contains(text(), 'Loading...')]"), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
         waitForField("Item Type");
