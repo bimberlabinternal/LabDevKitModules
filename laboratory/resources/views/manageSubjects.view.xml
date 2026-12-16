@@ -1,4 +1,7 @@
 <view xmlns="http://labkey.org/data/xml/view" title="Manage Subjects and Groups">
+    <permissionClasses>
+        <permissionClass name=""/>
+    </permissionClasses>
     <dependencies>
         <dependency path="laboratory.context"/>
         <dependency path="laboratory/panel/QueryPickerPanel.js"/>
