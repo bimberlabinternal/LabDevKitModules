@@ -453,11 +453,16 @@ public class NotificationServiceImpl extends NotificationService
 
     public String getMessage(Notification n, Container c) throws IOException, MessagingException
     {
-        if (!n.isAvailable(c))
-            return null;
-
         User u = getUser(c);
         if (u == null)
+            return null;
+
+        return getMessage(n, c, u);
+    }
+
+    public String getMessage(Notification n, Container c, User u) throws IOException, MessagingException
+    {
+        if (!n.isAvailable(c))
             return null;
 
         MimeMessage message = n.createMessage(c, u);
