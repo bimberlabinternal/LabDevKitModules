@@ -201,7 +201,7 @@ Ext4.define('Laboratory.panel.ManageDataSourcesPanel', {
     showAddEditWindow: function(btn, existingItem){
         var dataTypes = [];
         for (var i in Laboratory.ITEM_CATEGORY){
-            if ([Laboratory.ITEM_CATEGORY.tabbedReports.name].indexOf(i) == -1)
+            if ([Laboratory.ITEM_CATEGORY.tabbedReports.name].indexOf(i) === -1)
                 dataTypes.push([Laboratory.ITEM_CATEGORY[i].name, Laboratory.ITEM_CATEGORY[i].label]);
         }
 
@@ -213,7 +213,7 @@ Ext4.define('Laboratory.panel.ManageDataSourcesPanel', {
             initialValues.queryName = existingItem.queryName;
         }
 
-        var panel = Ext4.define('Laboratory.panel.AddNewDataSourcePanel', {
+        Ext4.define('Laboratory.panel.AddNewDataSourcePanel', {
             extend: 'Laboratory.panel.QueryPickerPanel',
             initialValues: initialValues,
             getItemsCfg: function(){
