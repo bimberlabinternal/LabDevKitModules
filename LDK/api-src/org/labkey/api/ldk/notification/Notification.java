@@ -21,6 +21,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
 import org.labkey.api.data.Container;
 import org.labkey.api.security.User;
+import org.labkey.api.security.permissions.ReadPermission;
 import org.labkey.api.util.MailHelper;
 
 public interface Notification
@@ -89,4 +90,12 @@ public interface Notification
      * also include other others such as the presence of a study or other resource
      */
     boolean isAvailable(Container c);
+
+    /**
+     * @return True if the user executing this notification has permission to do so in this container. By default, this requires ReadPermission
+     */
+    default boolean hasPermission(Container c, User u)
+    {
+        return c.hasPermission(u, ReadPermission.class);
+    }
 }
