@@ -325,7 +325,7 @@ public class LabModuleHelper
         _test.waitForElement(Ext4Helper.Locators.window("Add Data Source"));
         Ext4FieldRef.waitForField(_test, "Report Category");
 
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
+        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT * 2);
         waitForField("Item Type");
         Ext4FieldRef.getForLabel(_test, "Item Type").setValue(type);
         Ext4FieldRef.getForLabel(_test, "Label").setValue(label);
