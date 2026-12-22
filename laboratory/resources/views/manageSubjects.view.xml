@@ -1,6 +1,6 @@
 <view xmlns="http://labkey.org/data/xml/view" title="Manage Subjects and Groups">
     <permissionClasses>
-        <permissionClass name=""/>
+        <permissionClass name="org.labkey.api.security.permissions.ReadPermission"/>
     </permissionClasses>
     <dependencies>
         <dependency path="laboratory.context"/>
