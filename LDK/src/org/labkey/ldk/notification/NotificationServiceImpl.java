@@ -670,6 +670,13 @@ public class NotificationServiceImpl extends NotificationService
             return;
         }
 
+        // Unlikely because this is an admin, but should check:
+        if (!notification.hasPermission(c, u))
+        {
+            _log.error("Error running " + notification.getName() + ".  User " + u.getEmail() + " does not have sufficient permissions on container: " + c.getPath());
+            return;
+        }
+
         List<Address> recipients = NotificationServiceImpl.get().getEmails(notification, c);
         if (recipients.isEmpty())
         {
