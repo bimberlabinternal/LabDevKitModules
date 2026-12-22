@@ -318,6 +318,17 @@ public class LabModuleHelper
         return Locator.tag("div").withClass("tool-icon").append(Locator.tagContainingText("a", name));
     }
 
+    private void waitForLoadingToDisappear()
+    {
+        waitForLoadingToDisappear(1);
+    }
+    
+    private void waitForLoadingToDisappear(int waitMultiplier)
+    {
+        // See: https://github.com/LabKey/platform/pull/8249/changes
+        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden().withoutAttribute("role", "status"), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT * waitMultiplier);
+    }
+
     public void addDataSource(String type, String label, String reportCategory, String containerPath, String schema, String query)
     {
         Ext4CmpRef addBtn = _test._ext4Helper.queryOne("#manageDataSources button[text='Add New']", Ext4CmpRef.class);
@@ -325,7 +336,7 @@ public class LabModuleHelper
         _test.waitForElement(Ext4Helper.Locators.window("Add Data Source"));
         Ext4FieldRef.waitForField(_test, "Report Category");
 
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT * 2);
+        waitForLoadingToDisappear();
         waitForField("Item Type");
         Ext4FieldRef.getForLabel(_test, "Item Type").setValue(type);
         Ext4FieldRef.getForLabel(_test, "Label").setValue(label);
@@ -334,13 +345,13 @@ public class LabModuleHelper
         {
             Ext4ComboRef combo = new Ext4ComboRef(Ext4FieldRef.getForLabel(_test, "Container (optional)"), _test);
             combo.setComboByDisplayValue(containerPath);
-            _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
+            waitForLoadingToDisappear();
         }
 
         Ext4FieldRef schemaField = Ext4FieldRef.getForLabel(_test, "Schema");
         schemaField.waitForEnabled();
         schemaField.setValue(schema);
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT * 3);
+        waitForLoadingToDisappear(3);
 
         Ext4FieldRef queryField = Ext4FieldRef.getForLabel(_test, "Query");
         queryField.waitForEnabled();
@@ -362,7 +373,7 @@ public class LabModuleHelper
         _test.waitAndClick(Locator.id(addBtn.getId()));
         _test.waitForElement(Ext4Helper.Locators.window("Add Demographics Source"));
 
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
+        waitForLoadingToDisappear();
         waitForField("Label");
         Ext4FieldRef.getForLabel(_test, "Label").setValue(label);
 
@@ -370,14 +381,14 @@ public class LabModuleHelper
         {
             Ext4ComboRef combo = new Ext4ComboRef(Ext4FieldRef.getForLabel(_test, "Container (optional)"), _test);
             combo.setComboByDisplayValue(containerPath);
-            _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
+            waitForLoadingToDisappear();
         }
 
         Ext4FieldRef.getForLabel(_test, "Schema").setValue(schema);
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT * 3);
+        waitForLoadingToDisappear(3);
 
         Ext4FieldRef.getForLabel(_test, "Query").setValue(query);
-        _test.waitForElementToDisappear(Locator.tagWithText("div", "Loading...").notHidden(), BaseWebDriverTest.WAIT_FOR_JAVASCRIPT);
+        waitForLoadingToDisappear();
 
         if (targetColumn != null)
             Ext4FieldRef.getForLabel(_test, "Target Column").setValue(targetColumn);
