@@ -52,6 +52,7 @@ import org.labkey.api.util.ConfigurationException;
 import org.labkey.api.util.ExceptionUtil;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
+import org.labkey.api.view.UnauthorizedException;
 import org.labkey.ldk.LDKSchema;
 import org.quartz.CronScheduleBuilder;
 import org.quartz.JobBuilder;
@@ -455,7 +456,9 @@ public class NotificationServiceImpl extends NotificationService
     {
         User u = getUser(c);
         if (u == null)
+        {
             return null;
+        }
 
         return getMessage(n, c, u);
     }
@@ -463,7 +466,14 @@ public class NotificationServiceImpl extends NotificationService
     public String getMessage(Notification n, Container c, User u) throws IOException, MessagingException
     {
         if (!n.isAvailable(c))
+        {
             return null;
+        }
+
+        if (!n.hasPermission(c, u))
+        {
+            throw new UnauthorizedException("The current user does not have permission to run this notification!");
+        }
 
         MimeMessage message = n.createMessage(c, u);
         if (message != null)
