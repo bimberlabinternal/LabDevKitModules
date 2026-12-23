@@ -376,7 +376,7 @@ public class LDKController extends SpringActionController
             }
             else
             {
-                String msg = NotificationServiceImpl.get().getMessage(n, getContainer());
+                String msg = NotificationServiceImpl.get().getMessage(n, getContainer(), getUser());
                 sb.append(msg == null ? "The notification did not produce a message" : msg);
             }
 

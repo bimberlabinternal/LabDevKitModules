@@ -52,6 +52,7 @@ import org.labkey.api.util.ConfigurationException;
 import org.labkey.api.util.ExceptionUtil;
 import org.labkey.api.util.MailHelper;
 import org.labkey.api.util.PageFlowUtil;
+import org.labkey.api.view.UnauthorizedException;
 import org.labkey.ldk.LDKSchema;
 import org.quartz.CronScheduleBuilder;
 import org.quartz.JobBuilder;
@@ -453,12 +454,26 @@ public class NotificationServiceImpl extends NotificationService
 
     public String getMessage(Notification n, Container c) throws IOException, MessagingException
     {
-        if (!n.isAvailable(c))
-            return null;
-
         User u = getUser(c);
         if (u == null)
+        {
             return null;
+        }
+
+        return getMessage(n, c, u);
+    }
+
+    public String getMessage(Notification n, Container c, User u) throws IOException, MessagingException
+    {
+        if (!n.isAvailable(c))
+        {
+            return null;
+        }
+
+        if (!n.hasPermission(c, u))
+        {
+            throw new UnauthorizedException("The current user does not have permission to run this notification!");
+        }
 
         MimeMessage message = n.createMessage(c, u);
         if (message != null)
@@ -652,6 +667,13 @@ public class NotificationServiceImpl extends NotificationService
         if (!NotificationServiceImpl.get().isActive(notification, c))
         {
             _log.error("Error running " + notification.getName() + " in container : " + c.getPath() + ".  Notification is inactive, but a task was still scheduled");
+            return;
+        }
+
+        // Unlikely because this is an admin, but should check:
+        if (!notification.hasPermission(c, u))
+        {
+            _log.error("Error running " + notification.getName() + ".  User " + u.getEmail() + " does not have sufficient permissions on container: " + c.getPath());
             return;
         }
 
